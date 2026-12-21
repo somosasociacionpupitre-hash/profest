@@ -35,7 +35,11 @@
 * { box-sizing:border-box; margin:0; padding:0 }
 html { scroll-padding-top:72px }
 body { color:var(--ink); background:var(--paper); font: 400 clamp(1rem, 1.24vw, 1.16rem)/1.55 'DM Sans', sans-serif }
-img { display:block; width:100% }
+img { display:block; width:100%; height:auto }
+h1 img { aspect-ratio:1800/700 }
+.poster img { aspect-ratio:1518/1268 }
+.map img { aspect-ratio:2000/1414 }
+#horarios img, #cursos img, .team-intro img { aspect-ratio:16/9; object-fit:cover }
 button, a { color:inherit; font:inherit; cursor:pointer }
 button { border:0; background:none }
 a { text-underline-offset:.2em }
@@ -90,9 +94,7 @@ h1 span { display:block; font:italic 400 clamp(2.15rem,4.2vw,4.5rem)/1.08 var(--
 .archive em { display:block }
 .archive p { max-width:34ch; margin-bottom:1rem }
 .film { aspect-ratio:16/9; position:relative; background:var(--ink) }
-.film button,.film iframe { display:block; position:absolute; inset:0; width:100%; height:100%; border:0 }
-.film span { position:absolute; inset:0; margin:auto; width:4.5rem; height:4.5rem; border-radius:50%; display:grid; place-items:center; padding-left:.2em; background:var(--pink); color:var(--green); font-size:1.6rem }
-.film button:hover span { background:var(--paper) }
+.film iframe { display:block; position:absolute; inset:0; width:100%; height:100%; border:0 }
 #que-es, #tarifas, #contacto { background:var(--pink) }
 #que-es h2 { font-size:clamp(2.65rem,6vw,6.1rem) }
 #que-es .split { grid-template-columns:1.2fr 1fr }
@@ -133,7 +135,7 @@ tbody th { width:32%; font:600 clamp(1.25rem,2vw,1.8rem) var(--display); letter-
 small { display:block; font:500 .9rem 'DM Sans',sans-serif; color:var(--green); letter-spacing:0 }
 tr > :last-child { text-align:right; padding-right:0; width:19% }
 td:last-child { color:var(--green); font:500 clamp(1.85rem,3vw,3rem) var(--display); letter-spacing:-.05em }
-.team-intro { max-width:63ch; margin-bottom:2.5rem }
+.team-intro { align-items:center; margin-bottom:3rem }
 .equipo-grid, .footer-collab-logos { display:grid; grid-template-columns:repeat(4,1fr); gap:1.6rem }
 .equipo-avatar img { aspect-ratio:4/5; object-fit:cover; object-position:center 35%; background:var(--pink) }
 .equipo-card h3 { margin-top:1rem; font-size:clamp(1.35rem,1.95vw,1.9rem) }
@@ -214,7 +216,7 @@ footer .wrap { padding-block:2rem; gap:1rem; flex-wrap:wrap; font-size:.9rem }
 }
 @media (max-width:480px) {
   .equipo-grid { grid-template-columns:1fr }
-  .equipo-avatar img { aspect-ratio:1.16 }
+  .equipo-avatar img { aspect-ratio:1; object-position:50% 28% }
   .equipo-card h3 { font-size:1.7rem }
   .equipo-card p { font-size:1rem }
   .footer-collab-logo img { max-width:115px }
@@ -260,11 +262,7 @@ footer .wrap { padding-block:2rem; gap:1rem; flex-wrap:wrap; font-size:.9rem }
 <section class="archive">
   <div class="wrap split">
     <div class="film">
-      <button id="play" aria-label="Reproducir el vídeo resumen de PROFEST 2026">
-        <img src="profest-2027/bienvenida.webp" alt="Bienvenida al aire libre en las gradas de Castronuño">
-        <span aria-hidden="true">▶</span>
-      </button>
-      <template>    <iframe src="https://drive.google.com/file/d/1RvfkAlmm7DGRpU8-XMfbnNyTLgkBVm0l/preview" title="Vídeo resumen de PROFEST 2026" allow="autoplay; fullscreen" allowfullscreen></iframe></template>
+      <iframe loading="lazy" src="https://drive.google.com/file/d/1RvfkAlmm7DGRpU8-XMfbnNyTLgkBVm0l/preview" title="Vídeo resumen de PROFEST 2026" allow="autoplay; fullscreen" allowfullscreen></iframe>
     </div>
     <div>
       <h2>Así fue <em>PROFEST 2026</em></h2>
@@ -421,9 +419,17 @@ footer .wrap { padding-block:2rem; gap:1rem; flex-wrap:wrap; font-size:.9rem }
 <section id="equipo">
   <div class="wrap">
     <div class="label">Quiénes somos</div>
-    <h2>El equipo <em>impulsor.</em></h2>
-    <div class="team-intro">    <p>Detrás del Profest está la <strong>Asociación Pupitre</strong>.</p>
-    <p>La <strong>Asociación Pupitre</strong> promueve la mejora pedagógica en contextos rurales y socialmente vulnerabilizados mediante formaciones, acompañamiento, material audiovisual y espacios de encuentro.</p></div>
+    <div class="team-intro split">
+      <div>
+        <h2>El equipo <em>impulsor.</em></h2>
+        <p>Detrás del Profest está la <strong>Asociación Pupitre</strong>.</p>
+    <p>La <strong>Asociación Pupitre</strong> promueve la mejora pedagógica en contextos rurales y socialmente vulnerabilizados mediante formaciones, acompañamiento, material audiovisual y espacios de encuentro.</p>
+      </div>
+      <figure>
+        <img src="profest-2027/bienvenida.webp" loading="lazy" alt="Bienvenida al aire libre en las gradas de Castronuño">
+        <figcaption>Bienvenida en Castronuño · PROFEST 2026</figcaption>
+      </figure>
+    </div>
     <div class="equipo-grid">
       <div class="equipo-card">
         <div class="equipo-avatar">
@@ -615,13 +621,6 @@ footer .wrap { padding-block:2rem; gap:1rem; flex-wrap:wrap; font-size:.9rem }
   });
   document.addEventListener('focusin', event => {
     if (!links.contains(event.target) && event.target !== menu) setMenu(false);
-  });
-
-  const play = document.getElementById('play');
-  play.addEventListener('click', () => {
-    const player = play.nextElementSibling.content.querySelector('iframe').cloneNode();
-    play.replaceWith(player);
-    player.focus();
   });
 </script>
 </body>
