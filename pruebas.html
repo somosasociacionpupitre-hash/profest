@@ -80,9 +80,9 @@ nav a,.contacto-item { text-decoration:none }
 .hero h1 .polos { width:min(82%, 40svh, 430px); margin:-.5rem auto .5rem; aspect-ratio:1518/1268 }
 .hero h1 span { display:block; font:italic 400 clamp(2.25rem,5.7svh,4rem)/1.08 var(--serif); letter-spacing:-.02em }
 .hero p { max-width:48ch; margin:1rem auto 1.4rem; font-size:clamp(1rem,1.35vw,1.22rem); text-wrap:balance }
-.venue { display:flex; flex-wrap:wrap; justify-content:center; gap:.3rem 0; font:700 clamp(1.05rem,1.55vw,1.35rem)/1.4 var(--display) }
-.venue span { padding-inline:1.3rem }
-.venue span + span { border-left:1px solid var(--pink) }
+.venue { display:flex; flex-wrap:wrap; justify-content:center; gap:.7rem 1rem; align-items:center; font:700 clamp(1.05rem,1.55vw,1.35rem)/1.4 var(--display) }
+.venue span { padding:.35rem .85rem; border:1px solid var(--pink); border-radius:2rem }
+.venue span:first-child { background:var(--pink); color:var(--ink) }
 strong { font-weight:700; color:var(--green) }
 .copy strong, .programa-nota strong, .referencia-tarifas strong, .cuando-desc strong, .aloj-card strong:not(:has(a)) {
   color:var(--ink);
@@ -94,9 +94,7 @@ strong { font-weight:700; color:var(--green) }
 #cursos strong, #desde-donde strong { color:var(--pink) }
 .hero strong { color:white }
 @media (max-width:620px) {
-  .venue { flex-direction:column }
-  .venue span { padding:0 }
-  .venue span + span { border:0 }
+  .venue { flex-direction:column; gap:.5rem }
   .hero { padding-block:2rem 2.5rem }
   .hero h1 img:first-child { width:100% }
   .hero h1 .polos { width:min(84%, 350px) }
@@ -113,7 +111,15 @@ strong { font-weight:700; color:var(--green) }
 #que-es h2 { font-size:clamp(2.65rem,6vw,6.1rem) }
 #que-es .split { grid-template-columns:1.2fr 1fr }
 #que-es img { aspect-ratio:1.32; object-fit:cover }
-.copy p { max-width:46ch }
+.copy { display:grid; gap:clamp(1.25rem,2vw,2rem) }
+.copy dt { font:700 clamp(1.42rem,2vw,1.9rem)/1.16 var(--display); letter-spacing:-.035em }
+.copy dt strong { color:var(--green) }
+.copy dd { margin-top:.4rem; font:400 1rem/1.45 'DM Sans',sans-serif; letter-spacing:normal; max-width:43ch }
+#que-es .split { align-items:center }
+@media (max-width:760px) {
+  #que-es .copy { order:-1 }
+  .copy dd { max-width:none }
+}
 .profiles > div, .evento, details, .aloj-card { border-top:var(--rule); padding:1.05rem 0 }
 .profiles > div:last-child, .evento:last-child, details:last-child { border-bottom:var(--rule) }
 .profiles > div,summary { font:500 clamp(1.2rem,1.8vw,1.6rem)/1.28 var(--display); letter-spacing:-.025em }
@@ -130,8 +136,8 @@ strong { font-weight:700; color:var(--green) }
 #horarios figure { margin-top:2rem }
 #horarios h2 { margin-bottom:.4em }
 .evento { display:grid; grid-template-columns:29% 1fr; align-items:baseline; gap:1rem }
-dt { color:var(--green); font:400 clamp(2.2rem,3.55vw,3.7rem)/1 var(--serif); font-variant-numeric:tabular-nums }
-dd { font:500 clamp(1.15rem,1.7vw,1.65rem) var(--display); letter-spacing:-.03em }
+.evento dt { color:var(--green); font:400 clamp(2.2rem,3.55vw,3.7rem)/1 var(--serif); font-variant-numeric:tabular-nums }
+.evento dd { font:500 clamp(1.15rem,1.7vw,1.65rem) var(--display); letter-spacing:-.03em }
 #cursos h2,#desde-donde h2,#cursos .label,#desde-donde .label,#cursos figcaption { color:var(--pink) }
 #cursos .split { align-items:center }
 #cursos figure { transform:rotate(-2deg) }
@@ -250,7 +256,7 @@ footer .wrap { padding-block:2rem; gap:1rem; flex-wrap:wrap; font-size:.9rem }
       <img class="polos" src="Polos.png" fetchpriority="high" alt="">
       <span>(Re) Encuentro Educativo</span>
     </h1>
-    <p>Cuatro días de <strong>formación y convivencia</strong> para quienes nos dedicamos a la educación.</p>
+    <p>Cuatro días de <strong>formación y convivencia entre profes.</strong></p>
     <div class="venue">
       <span>Del 23 al 26 de agosto de 2027</span>
       <span>Castronuño, Valladolid</span>
@@ -265,7 +271,7 @@ footer .wrap { padding-block:2rem; gap:1rem; flex-wrap:wrap; font-size:.9rem }
     </div>
     <div>
       <h2>Así fue <em>PROFEST 2026</em></h2>
-    <p>Durante PROFEST 2026 grabamos un episodio del pódcast <strong>Educación Revolucionaria</strong>.</p>
+    <p>En la clausura grabamos un episodio de <strong>Educación Revolucionaria</strong>.</p>
     <a class="under" href="https://www.redcircle.com/shows/892cfd60-e3d9-4cb9-bcd9-87d38264f071/ep/284ab8a9-1471-4d8b-a61c-6a18a612f8fb" target="_blank" rel="noopener">Escuchar el episodio ↗</a>
     </div>
   </div>
@@ -276,12 +282,24 @@ footer .wrap { padding-block:2rem; gap:1rem; flex-wrap:wrap; font-size:.9rem }
     <h2>Cuatro días para aprender,<br>descansar y <em>tejer comunidad.</em></h2>
     <div class="split">
       <figure><img src="profest-2027/aula.webp" loading="lazy" alt="Docentes trabajando en pequeños grupos en la biblioteca"><figcaption>Formación en grupos reducidos · PROFEST 2026</figcaption></figure>
-      <div class="copy">
-        <p>Un espacio de <strong>formación intensiva y práctica</strong> en grupos reducidos, centrada en cuestiones que nos encontramos en nuestro día a día como docentes.</p>
-        <p>Un lugar para <strong>conocer a otras personas</strong> que se dedican a la educación, compartir experiencias y reflexionar sobre nuestra práctica.</p>
-        <p>Un encuentro en un pueblo de Valladolid, a orillas del Duero, en el que <strong>la convivencia y el entorno rural</strong> forman parte de la propuesta educativa.</p>
-        <p>Unos días para empezar a pensar en el próximo curso sin dejar de <strong>disfrutar de los últimos días de verano</strong>.</p>
-      </div>
+      <dl class="copy">
+        <div>
+          <dt><strong>Formación en grupos pequeños</strong></dt>
+          <dd>Dedicamos las mañanas a un mismo curso práctico.</dd>
+        </div>
+        <div>
+          <dt><strong>Tiempo entre profes</strong></dt>
+          <dd>Compartimos talleres, comidas y conversaciones de sobremesa.</dd>
+        </div>
+        <div>
+          <dt><strong>La vida en el pueblo</strong></dt>
+          <dd>Nos encontramos en Castronuño, a orillas del Duero.</dd>
+        </div>
+        <div>
+          <dt><strong>También es verano</strong></dt>
+          <dd>Por la tarde puedes sumarte a las actividades o descansar a tu aire.</dd>
+        </div>
+      </dl>
     </div>
   </div>
 </section>
@@ -306,10 +324,7 @@ footer .wrap { padding-block:2rem; gap:1rem; flex-wrap:wrap; font-size:.9rem }
       <img src="castronuno.png" loading="lazy" alt="Vista del río Duero en Castronuño">
     </figure>
     <div class="map">
-<p class="mapa-explicacion">
-  Para que puedas orientarte durante el encuentro, este mapa recoge los
-  <strong>principales espacios de Castronuño</strong> que utilizaremos durante el PROFEST.
-</p>
+      <h3>Los espacios del encuentro</h3>
       <a href="MapaA3x5.png" target="_blank" rel="noopener" aria-label="Ampliar el mapa de Castronuño en otra pestaña">
         <img src="MapaA3x5.png" loading="lazy" alt="Mapa de Castronuño con los espacios del encuentro">
         <span class="under">Ampliar mapa ↗</span>
@@ -322,7 +337,7 @@ footer .wrap { padding-block:2rem; gap:1rem; flex-wrap:wrap; font-size:.9rem }
     <div>
       <div class="label">Programa del encuentro</div>
       <h2>Así es un día <em>en PROFEST</em></h2>
-      <p class="programa-nota">Estamos preparando la programación de PROFEST 2027. <strong>Estos horarios son orientativos.</strong></p>
+      <p class="programa-nota"><strong>Horario orientativo</strong> para agosto de 2027.</p>
       <figure><img src="profest-2027/duero.webp" loading="lazy" alt="Grupo de participantes en un mirador junto al río"><figcaption>A orillas del Duero · Agosto de 2026</figcaption></figure>
     </div>
       <dl class="dia-card">
@@ -363,8 +378,7 @@ footer .wrap { padding-block:2rem; gap:1rem; flex-wrap:wrap; font-size:.9rem }
     <div>
       <div class="label">Cursos</div>
       <h2>Estamos preparando <em>la formación de 2027.</em></h2>
-    <p><strong>Formación práctica, en grupos reducidos</strong> y de la mano de profesionales de la educación.</p>
-    <p>Muy pronto podrás conocer los cursos y las personas que nos acompañarán en esta segunda edición.</p>
+      <p>Pronto anunciaremos los <strong>cursos y el equipo de formación</strong> de esta edición.</p>
     </div>
   </div>
 </section>
@@ -380,15 +394,15 @@ footer .wrap { padding-block:2rem; gap:1rem; flex-wrap:wrap; font-size:.9rem }
       </div>
       <div class="aloj-card">
         <h3>Acampada en vehículo</h3>
-        <p>Zona específica para acampada en <strong>vehículo propio</strong>, con los mismos servicios. Ambas zonas tienen oferta de bares cercanos.</p>
+        <p>Espacio para <strong>vehículos</strong> con los mismos servicios. Hay bares cerca de ambas zonas.</p>
       </div>
       <div class="aloj-card">
         <h3>Alojamiento alternativo</h3>
-        <p>Si la acampada no es lo tuyo, hay <strong>apartamentos, casas rurales y posadas</strong> en el pueblo y localidades cercanas. Recomendamos reservar con antelación. Si necesitas ayuda para encontrar alojamiento alternativo, escríbenos y te orientamos: <strong><a href="mailto:hola@profestoficial.com">hola@profestoficial.com</a></strong></p>
+        <p>Hay <strong>casas rurales, apartamentos y posadas</strong> en la zona. Reserva con tiempo. Si necesitas ayuda, escríbenos a <strong><a href="mailto:hola@profestoficial.com">hola@profestoficial.com</a></strong></p>
       </div>
       <div class="aloj-card">
         <h3>Las comidas</h3>
-        <p>Los desayunos, comidas y cenas se realizarán en un <strong>comedor compartido</strong>, donde todos los participantes se reunirán para comer juntos. Las comidas son parte de la experiencia: un espacio para conversar, conocerse y seguir tejiendo comunidad alrededor de la mesa.</p>
+        <p>Desayunamos, comemos y cenamos juntos en un <strong>comedor compartido</strong>.</p>
       </div>
     </div>
       <figure><img src="profest-2027/campamento.webp" loading="lazy" alt="Tiendas de campaña bajo los árboles en Castronuño"><figcaption>Zona de acampada · PROFEST 2026</figcaption></figure>
@@ -401,15 +415,15 @@ footer .wrap { padding-block:2rem; gap:1rem; flex-wrap:wrap; font-size:.9rem }
     <h2>Un precio para <em>cada situación.</em></h2>
     <div class="split intro">
     <p class="referencia-tarifas">Estas cuotas corresponden a la edición de 2026 y sirven como <strong>referencia orientativa para 2027</strong>.</p>
-    <p class="tarifas-intro">Somos conscientes de que no todo el mundo llega en las mismas condiciones económicas. Por eso proponemos <strong>cuotas a medida</strong>, con la confianza de que cada persona elija la suya de forma consciente y corresponsable. Queremos que el encuentro sea sostenible para quienes lo hacen posible y accesible para quien quiera venir.</p>
+    <p class="tarifas-intro">Cada persona elige su <strong>cuota según su situación económica</strong>. Así podemos sostener el encuentro entre todos.</p>
     </div>
     <table aria-label="Cuotas de referencia de 2026">
       <thead><tr><th>Modalidad</th><th>Para quién</th><th>Cuota</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Cuota media<small>La más habitual</small></th><td>Para las que se pueden permitir pagar el total de la cuota.</td><td>298 €</td></tr>
-        <tr><th scope="row">Cuota desahogada</th><td>Para quienes estén en posición y quieran contribuir con un extra para que este proyecto salga adelante.</td><td>330 €</td></tr>
-        <tr><th scope="row">Cuota local<small>Plazas limitadas</small></th><td>Para habitantes y docentes de Castronuño. Queremos que la gente local esté presente.</td><td>225 €</td></tr>
-        <tr><th scope="row">Cuota precaria<small>Plazas limitadas</small></th><td>Para quienes no podrían permitirse pagar la cuota entera pero tienen muchas ganas de venir.</td><td>249 €</td></tr>
+        <tr><th scope="row">Cuota media<small>La más habitual</small></th><td>Para quienes pueden asumir el importe completo.</td><td>298 €</td></tr>
+        <tr><th scope="row">Cuota desahogada</th><td>Para quienes pueden y quieren aportar algo más.</td><td>330 €</td></tr>
+        <tr><th scope="row">Cuota local<small>Plazas limitadas</small></th><td>Para quienes viven o enseñan en Castronuño.</td><td>225 €</td></tr>
+        <tr><th scope="row">Cuota precaria<small>Plazas limitadas</small></th><td>Para quienes necesitan una cuota reducida.</td><td>249 €</td></tr>
         <tr><th scope="row">Cuota de lanzamiento<small>Plazas limitadas</small></th><td>Para las primeras inscripciones. Hasta completar cupo o fecha del descuento.</td><td>225 €</td></tr>
       </tbody>
     </table>
@@ -421,8 +435,7 @@ footer .wrap { padding-block:2rem; gap:1rem; flex-wrap:wrap; font-size:.9rem }
     <div class="team-intro split">
       <div>
         <h2>El equipo <em>impulsor.</em></h2>
-        <p>Detrás del Profest está la <strong>Asociación Pupitre</strong>.</p>
-    <p>La Asociación Pupitre promueve la mejora pedagógica en <strong>contextos rurales y socialmente vulnerabilizados</strong> mediante formaciones, acompañamiento, material audiovisual y espacios de encuentro.</p>
+        <p>La <strong>Asociación Pupitre</strong> impulsa PROFEST y otros proyectos de formación, acompañamiento y divulgación educativa en contextos rurales y socialmente vulnerabilizados.</p>
       </div>
       <figure>
         <img src="profest-2027/bienvenida.webp" loading="lazy" alt="Bienvenida al aire libre en las gradas de Castronuño">
@@ -480,7 +493,7 @@ footer .wrap { padding-block:2rem; gap:1rem; flex-wrap:wrap; font-size:.9rem }
 
 <section id="faq">
   <div class="wrap split">
-    <div><div class="label">Preguntas frecuentes</div><h2>¿Tienes dudas?<br><em>Aquí tenemos algunas respuestas.</em></h2></div>
+    <div><div class="label">Preguntas frecuentes</div><h2>¿Tienes <em>dudas?</em></h2></div>
     <div class="faq-list">
       <details>
         <summary>¿Necesito mucha experiencia para asistir?</summary>
