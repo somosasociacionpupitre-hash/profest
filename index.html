@@ -611,22 +611,40 @@ footer strong { color: var(--rosa); font-family: 'Baloo 2', cursive; }
 #cursos .section-inner > p { max-width: 65ch; margin-bottom: .75rem; }
 #cursos .section-inner > p:last-child { margin-bottom: 0; }
 
-.fotos-encuentro {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
-  margin-top: 1.5rem;
-}
-.fotos-encuentro img, .foto-programa, .foto-acampada {
+.foto-programa, .foto-formacion, .foto-acampada img {
   display: block;
   width: 100%;
   height: auto;
   border-radius: 20px;
 }
-.foto-programa, .foto-acampada { margin-top: 1.5rem; }
-.foto-acampada { max-height: 360px; object-fit: cover; object-position: center 54%; }
-@media (max-width: 600px) {
-  .fotos-encuentro { grid-template-columns: 1fr; gap: 1rem; }
+.foto-programa { margin-top: 1.5rem; }
+.presentacion-encuentro {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  align-items: center;
+  gap: 2rem;
+}
+.presentacion-encuentro .section-title {
+  margin-bottom: 0;
+  text-wrap: balance;
+}
+.foto-acampada {
+  position: relative;
+  grid-row: 1 / span 2;
+  grid-column: 1;
+}
+.foto-acampada img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 820px) {
+  .presentacion-encuentro { grid-template-columns: 1fr; gap: 1.5rem; }
+  .aloj-grid { grid-template-columns: minmax(0, 1fr); }
+  .foto-acampada { grid-area: auto; }
+  .foto-acampada img { position: static; height: auto; }
+  .foto-formacion, .foto-acampada img { max-height: 360px; object-fit: cover; }
 }
 </style>
 </head>
@@ -674,8 +692,13 @@ footer strong { color: var(--rosa); font-family: 'Baloo 2', cursive; }
 <!-- QUE ES -->
 <section id="que-es">
   <div class="section-inner">
-    <div class="section-tag reveal">¿Qué es el PROFEST?</div>
-    <div class="section-title reveal">Cuatro días para aprender,<br>descansar y tejer comunidad.</div>
+    <div class="presentacion-encuentro">
+      <div>
+        <div class="section-tag reveal">¿Qué es el PROFEST?</div>
+        <div class="section-title reveal">Cuatro días para aprender,<br>descansar y tejer comunidad.</div>
+      </div>
+      <img class="foto-formacion reveal" src="profest-2027/aula.webp" width="900" height="506" loading="lazy" alt="Docentes trabajando en grupos en la biblioteca durante PROFEST 2026">
+    </div>
     <div class="que-es-grid">
       <div class="que-es-card reveal">
         <div class="emoji">&#129504;</div>
@@ -693,10 +716,6 @@ footer strong { color: var(--rosa); font-family: 'Baloo 2', cursive; }
         <div class="emoji">&#127881;</div>
         <p>Unos días para empezar a pensar en el próximo curso sin dejar de <strong>disfrutar de los últimos días de verano</strong>.</p>
       </div>
-    </div>
-    <div class="fotos-encuentro reveal">
-      <img src="profest-2027/bienvenida.webp" width="1100" height="618" loading="lazy" alt="Bienvenida de PROFEST 2026 en las gradas de Castronuño">
-      <img src="profest-2027/aula.webp" width="900" height="506" loading="lazy" alt="Docentes trabajando en grupos en la biblioteca durante PROFEST 2026">
     </div>
   </div>
 </section>
@@ -803,6 +822,9 @@ footer strong { color: var(--rosa); font-family: 'Baloo 2', cursive; }
     <div class="section-tag reveal">Logística · Alojamiento y comidas</div>
     <div class="section-title reveal">Convivir es parte<br>de la experiencia.</div>
     <div class="aloj-grid">
+      <div class="foto-acampada reveal">
+        <img src="profest-2027/campamento.webp" width="850" height="478" loading="lazy" alt="Tiendas de campaña bajo los árboles en Castronuño durante PROFEST 2026">
+      </div>
       <div class="aloj-card reveal">
         <h3>⛺ Zona de acampada libre</h3>
         <p>Para tiendas de campaña. Con acceso a baños, duchas y fuentes de agua.</p>
@@ -820,7 +842,6 @@ footer strong { color: var(--rosa); font-family: 'Baloo 2', cursive; }
         <p>Los desayunos, comidas y cenas se realizarán en un comedor compartido, donde todos los participantes se reunirán para comer juntos. Las comidas son parte de la experiencia: un espacio para conversar, conocerse y seguir tejiendo comunidad alrededor de la mesa.</p>
       </div>
     </div>
-    <img class="foto-acampada reveal" src="profest-2027/campamento.webp" width="850" height="478" loading="lazy" alt="Tiendas de campaña bajo los árboles en Castronuño durante PROFEST 2026">
   </div>
 </section>
 
