@@ -36,8 +36,7 @@
 html { scroll-padding-top:72px }
 body { color:var(--ink); background:var(--paper); font: 400 clamp(1rem, 1.24vw, 1.16rem)/1.55 'DM Sans', sans-serif }
 img { display:block; width:100%; height:auto }
-h1 img { aspect-ratio:1800/700 }
-.poster img { aspect-ratio:1518/1268 }
+.hero h1 img:first-child { aspect-ratio:1800/700 }
 .map img { aspect-ratio:2000/1414 }
 #horarios img, #cursos img, .team-intro img { aspect-ratio:16/9; object-fit:cover }
 button, a { color:inherit; font:inherit; cursor:pointer }
@@ -64,30 +63,45 @@ figcaption { margin-top:.8rem; font-size:.69rem }
 .under:hover { border-width:0 0 2px; margin-bottom:-1px }
 header,.hero,#cursos,#desde-donde,footer { background:var(--green); color:var(--paper) }
 header { position:sticky; top:0; z-index:10 }
-nav,.brand,#links,.venue,footer .wrap { display:flex; align-items:center; justify-content:space-between }
+nav,.brand,#links,footer .wrap { display:flex; align-items:center; justify-content:space-between }
 nav { height:72px; border-bottom:1px solid rgb(245 237 232 / 45%); font-size:.94rem }
-nav a,.venue a,.contacto-item { text-decoration:none }
+nav a,.contacto-item { text-decoration:none }
 .brand { gap:.45rem; font:600 1.2rem var(--display); letter-spacing:-.035em }
 .brand span { color:var(--pink); font:2rem/1 Georgia,serif }
 #menu { display:none }
 #links { list-style:none; gap:clamp(1rem,2.1vw,2rem); font-weight:500 }
-#links a:hover,.venue a:hover,.contacto-item:hover .ci-value { text-decoration:underline }
-.hero { padding:0; overflow:hidden }
-.cover { display:grid; grid-template-columns:52% 48%; position:relative }
-.identity { padding:clamp(3rem,5vw,5rem) 0 clamp(3.5rem,5.5vw,5.5rem); z-index:1 }
-h1 img { width:107%; margin:-3% 0 -2% -4% }
-h1 span { display:block; font:italic 400 clamp(2.15rem,4.2vw,4.5rem)/1.08 var(--serif); letter-spacing:-.025em }
-.identity p { margin:1.35rem 0 2rem; max-width:39ch; font-size:clamp(1.05rem,1.53vw,1.38rem) }
-.venue { border-top:1px solid var(--pink); padding-top:1.2rem; width:92%; gap:1rem; font-weight:600; font-size:clamp(.94rem,1.3vw,1.14rem) }
-.venue .under { color:var(--pink); font-size:.92em; white-space:nowrap }
-.poster { position:relative }
-.poster::before {
-  content:""; position:absolute; inset:12% -3% 0 12%; background:var(--pink);
-  transform:rotate(7deg); border-radius:49% 51% 0 0 / 52% 55% 0 0;
-  bottom:-25%;
+#links a:hover,.contacto-item:hover .ci-value { text-decoration:underline }
+.hero {
+  background:var(--leaf);
+  text-align:center;
+  padding:clamp(1rem, 3svh, 2.5rem) 0 clamp(2.25rem, 5svh, 4rem);
 }
-.poster img { position:absolute; width:122%; left:-1%; bottom:-14%; transform:rotate(-8deg) }
-.edition { position:absolute; right:0; top:13%; color:var(--green); background:var(--paper); font:italic 400 clamp(1.6rem,2.5vw,2.4rem) var(--serif); padding:.04em .6em .1em; transform:rotate(9deg); clip-path:polygon(0 5%,32% 1%,55% 4%,100% 0,98% 20%,100% 48%,98% 68%,100% 96%,64% 99%,25% 96%,0 100%,2% 74%,0 45%,2% 22%) }
+.hero h1 img { width:min(94%, 62svh, 600px); margin:auto }
+.hero h1 .polos { width:min(82%, 40svh, 430px); margin:-.5rem auto .5rem; aspect-ratio:1518/1268 }
+.hero h1 span { display:block; font:italic 400 clamp(2.25rem,5.7svh,4rem)/1.08 var(--serif); letter-spacing:-.02em }
+.hero p { max-width:48ch; margin:1rem auto 1.4rem; font-size:clamp(1rem,1.35vw,1.22rem); text-wrap:balance }
+.venue { display:flex; flex-wrap:wrap; justify-content:center; gap:.3rem 0; font:700 clamp(1.05rem,1.55vw,1.35rem)/1.4 var(--display) }
+.venue span { padding-inline:1.3rem }
+.venue span + span { border-left:1px solid var(--pink) }
+strong { font-weight:700; color:var(--green) }
+.copy strong, .programa-nota strong, .referencia-tarifas strong, .cuando-desc strong, .aloj-card strong:not(:has(a)) {
+  color:var(--ink);
+  background:linear-gradient(transparent 49%, var(--stroke, var(--pink)) 49% 94%, transparent 94%);
+  box-decoration-break:clone;
+  -webkit-box-decoration-break:clone;
+}
+#que-es, #tarifas { --stroke:var(--paper) }
+#cursos strong, #desde-donde strong { color:var(--pink) }
+.hero strong { color:white }
+@media (max-width:620px) {
+  .venue { flex-direction:column }
+  .venue span { padding:0 }
+  .venue span + span { border:0 }
+  .hero { padding-block:2rem 2.5rem }
+  .hero h1 img:first-child { width:100% }
+  .hero h1 .polos { width:min(84%, 350px) }
+  .hero h1 span { font-size:clamp(1.95rem,8.5vw,2.7rem) }
+}
 .archive { padding-block:calc(var(--space)*.8) }
 .archive .split { grid-template-columns:1.35fr 1fr; align-items:center }
 .archive h2 { margin-bottom:.4em }
@@ -167,9 +181,6 @@ footer .wrap { padding-block:2rem; gap:1rem; flex-wrap:wrap; font-size:.9rem }
   #menu[aria-expanded=true] + #links { display:block }
   #links a { display:block; padding:.85rem 0; border-bottom:1px solid rgb(245 237 232 / 25%) }
   .equipo-grid { grid-template-columns:repeat(2,1fr) }
-  .venue { align-items:start; flex-direction:column; gap:.55rem }
-  .poster img { width:138%; bottom:-7%; left:-6% }
-  .poster::before { inset:16% -9% -28% 7% }
   .archive .split, #que-es .split { grid-template-columns:1fr 1fr }
 }
 @media (max-width:760px) {
@@ -177,18 +188,7 @@ footer .wrap { padding-block:2rem; gap:1rem; flex-wrap:wrap; font-size:.9rem }
   nav { height:60px }
   .brand { font-size:1.02rem }
   .wrap { width:89% }
-  .split,.archive .split,#que-es .split,.place,.map,#alojamiento .split,#faq .split,.desde-flex,.cover { grid-template-columns:1fr; gap:1.6rem }
-  .identity { padding:2.2rem 0 0 }
-  h1 img { max-width:460px; margin-left:-3%; width:102% }
-  h1 span { font-size:clamp(2rem,8vw,3rem) }
-  .identity p { margin:1rem 0 1.25rem; max-width:40ch; font-size:1.03rem }
-  .venue { width:100%; flex-direction:row; align-items:center; flex-wrap:wrap; padding-top:.9rem; font-size:.9rem }
-  .venue .under { font-size:.88rem }
-  .cover { gap:0 }
-  .poster { height:min(64vw,330px); width:min(100%,480px); margin:0 auto }
-  .poster img { width:103%; left:0; bottom:-32% }
-  .poster::before { inset:17% 3% -54% 3% }
-  .edition { top:16%; right:0; font-size:1.45rem }
+  .split,.archive .split,#que-es .split,.place,.map,#alojamiento .split,#faq .split,.desde-flex { grid-template-columns:1fr; gap:1.6rem }
   .archive { padding-block:3rem }
   .archive em { display:inline }
   .archive h2 { font-size:2.45rem }
@@ -244,19 +244,18 @@ footer .wrap { padding-block:2rem; gap:1rem; flex-wrap:wrap; font-size:.9rem }
 </header>
 <main>
 <section class="hero">
-  <div class="wrap cover">
-    <div class="identity">
-      <h1><img src="profest-2027/profest.png" alt="PROFEST"><span>(Re) Encuentro Educativo</span></h1>
-      <p>Cuatro días de formación y convivencia para quienes nos dedicamos a la educación.</p>
-      <div class="venue">
-        <a href="#cuando">Del 23 al 26 de agosto de 2027<br>Castronuño, Valladolid</a>
-        <a href="#tarifas" class="under">Cuotas a medida ↘</a>
-      </div>
+  <div class="wrap">
+    <h1>
+      <img src="profest-2027/profest.png" alt="PROFEST">
+      <img class="polos" src="Polos.png" fetchpriority="high" alt="">
+      <span>(Re) Encuentro Educativo</span>
+    </h1>
+    <p>Cuatro días de <strong>formación y convivencia</strong> para quienes nos dedicamos a la educación.</p>
+    <div class="venue">
+      <span>Del 23 al 26 de agosto de 2027</span>
+      <span>Castronuño, Valladolid</span>
     </div>
-    <div class="poster">
-      <img src="Polos.png" fetchpriority="high" alt="Dos manos brindan con polos de hielo">
-      <span class="edition">2.ª edición</span>
-    </div>
+    <!-- Añadir aquí el botón «Apúntate» cuando abra el formulario. -->
   </div>
 </section>
 <section class="archive">
@@ -302,7 +301,7 @@ footer .wrap { padding-block:2rem; gap:1rem; flex-wrap:wrap; font-size:.9rem }
   <div class="wrap">
     <div class="label">¿Cuándo y dónde?</div>
     <h2>Castronuño, <em>Valladolid</em></h2>
-    <div class="place"><h3>Del 23 al 26 de agosto de 2027</h3>        <p class="cuando-desc">Castronuño es un pueblo de Valladolid situado a orillas del Duero, en plena Reserva Natural Riberas de Castronuño-Vega del Duero. Cuenta con piscina municipal, un complejo acuático, rutas de senderismo y espacios para la observación de aves. ¡Ah! Importante... y por la noche refresca ;)</p></div>
+    <div class="place"><h3>Del 23 al 26 de agosto de 2027</h3>        <p class="cuando-desc">Castronuño es un pueblo de Valladolid situado <strong>a orillas del Duero</strong>, en plena Reserva Natural Riberas de Castronuño-Vega del Duero. Cuenta con piscina municipal, un complejo acuático, rutas de senderismo y espacios para la observación de aves. ¡Ah! Importante... y por la noche refresca ;)</p></div>
     <figure class="river">
       <img src="castronuno.png" loading="lazy" alt="Vista del río Duero en Castronuño">
     </figure>
@@ -323,7 +322,7 @@ footer .wrap { padding-block:2rem; gap:1rem; flex-wrap:wrap; font-size:.9rem }
     <div>
       <div class="label">Programa del encuentro</div>
       <h2>Así es un día <em>en PROFEST</em></h2>
-      <p class="programa-nota">Estamos preparando la programación de PROFEST 2027. Estos horarios son orientativos.</p>
+      <p class="programa-nota">Estamos preparando la programación de PROFEST 2027. <strong>Estos horarios son orientativos.</strong></p>
       <figure><img src="profest-2027/duero.webp" loading="lazy" alt="Grupo de participantes en un mirador junto al río"><figcaption>A orillas del Duero · Agosto de 2026</figcaption></figure>
     </div>
       <dl class="dia-card">
@@ -364,7 +363,7 @@ footer .wrap { padding-block:2rem; gap:1rem; flex-wrap:wrap; font-size:.9rem }
     <div>
       <div class="label">Cursos</div>
       <h2>Estamos preparando <em>la formación de 2027.</em></h2>
-    <p>Formación práctica, en grupos reducidos y de la mano de profesionales de la educación.</p>
+    <p><strong>Formación práctica, en grupos reducidos</strong> y de la mano de profesionales de la educación.</p>
     <p>Muy pronto podrás conocer los cursos y las personas que nos acompañarán en esta segunda edición.</p>
     </div>
   </div>
@@ -377,19 +376,19 @@ footer .wrap { padding-block:2rem; gap:1rem; flex-wrap:wrap; font-size:.9rem }
     <div class="aloj-grid">
       <div class="aloj-card">
         <h3>Zona de acampada libre</h3>
-        <p>Para tiendas de campaña. Con acceso a baños, duchas y fuentes de agua.</p>
+        <p>Para tiendas de campaña. Con acceso a <strong>baños, duchas y fuentes de agua</strong>.</p>
       </div>
       <div class="aloj-card">
         <h3>Acampada en vehículo</h3>
-        <p>Zona específica para acampada en vehículo propio, con los mismos servicios. Ambas zonas tienen oferta de bares cercanos.</p>
+        <p>Zona específica para acampada en <strong>vehículo propio</strong>, con los mismos servicios. Ambas zonas tienen oferta de bares cercanos.</p>
       </div>
       <div class="aloj-card">
         <h3>Alojamiento alternativo</h3>
-        <p>Si la acampada no es lo tuyo, hay apartamentos, casas rurales y posadas en el pueblo y localidades cercanas. Recomendamos reservar con antelación. Si necesitas ayuda para encontrar alojamiento alternativo, escríbenos y te orientamos: <strong><a href="mailto:hola@profestoficial.com">hola@profestoficial.com</a></strong></p>
+        <p>Si la acampada no es lo tuyo, hay <strong>apartamentos, casas rurales y posadas</strong> en el pueblo y localidades cercanas. Recomendamos reservar con antelación. Si necesitas ayuda para encontrar alojamiento alternativo, escríbenos y te orientamos: <strong><a href="mailto:hola@profestoficial.com">hola@profestoficial.com</a></strong></p>
       </div>
       <div class="aloj-card">
         <h3>Las comidas</h3>
-        <p>Los desayunos, comidas y cenas se realizarán en un comedor compartido, donde todos los participantes se reunirán para comer juntos. Las comidas son parte de la experiencia: un espacio para conversar, conocerse y seguir tejiendo comunidad alrededor de la mesa.</p>
+        <p>Los desayunos, comidas y cenas se realizarán en un <strong>comedor compartido</strong>, donde todos los participantes se reunirán para comer juntos. Las comidas son parte de la experiencia: un espacio para conversar, conocerse y seguir tejiendo comunidad alrededor de la mesa.</p>
       </div>
     </div>
       <figure><img src="profest-2027/campamento.webp" loading="lazy" alt="Tiendas de campaña bajo los árboles en Castronuño"><figcaption>Zona de acampada · PROFEST 2026</figcaption></figure>
@@ -401,8 +400,8 @@ footer .wrap { padding-block:2rem; gap:1rem; flex-wrap:wrap; font-size:.9rem }
     <div class="label">Cuotas</div>
     <h2>Un precio para <em>cada situación.</em></h2>
     <div class="split intro">
-    <p class="referencia-tarifas">Estas cuotas corresponden a la edición de 2026 y sirven como referencia orientativa para 2027.</p>
-    <p class="tarifas-intro">Somos conscientes de que no todo el mundo llega en las mismas condiciones económicas. Por eso proponemos cuotas a medida, con la confianza de que cada persona elija la suya de forma consciente y corresponsable. Queremos que el encuentro sea sostenible para quienes lo hacen posible y accesible para quien quiera venir.</p>
+    <p class="referencia-tarifas">Estas cuotas corresponden a la edición de 2026 y sirven como <strong>referencia orientativa para 2027</strong>.</p>
+    <p class="tarifas-intro">Somos conscientes de que no todo el mundo llega en las mismas condiciones económicas. Por eso proponemos <strong>cuotas a medida</strong>, con la confianza de que cada persona elija la suya de forma consciente y corresponsable. Queremos que el encuentro sea sostenible para quienes lo hacen posible y accesible para quien quiera venir.</p>
     </div>
     <table aria-label="Cuotas de referencia de 2026">
       <thead><tr><th>Modalidad</th><th>Para quién</th><th>Cuota</th></tr></thead>
@@ -423,7 +422,7 @@ footer .wrap { padding-block:2rem; gap:1rem; flex-wrap:wrap; font-size:.9rem }
       <div>
         <h2>El equipo <em>impulsor.</em></h2>
         <p>Detrás del Profest está la <strong>Asociación Pupitre</strong>.</p>
-    <p>La <strong>Asociación Pupitre</strong> promueve la mejora pedagógica en contextos rurales y socialmente vulnerabilizados mediante formaciones, acompañamiento, material audiovisual y espacios de encuentro.</p>
+    <p>La Asociación Pupitre promueve la mejora pedagógica en <strong>contextos rurales y socialmente vulnerabilizados</strong> mediante formaciones, acompañamiento, material audiovisual y espacios de encuentro.</p>
       </div>
       <figure>
         <img src="profest-2027/bienvenida.webp" loading="lazy" alt="Bienvenida al aire libre en las gradas de Castronuño">
@@ -469,8 +468,8 @@ footer .wrap { padding-block:2rem; gap:1rem; flex-wrap:wrap; font-size:.9rem }
     <h2 class="section-title">Una forma de entender<br>la educación <em>desde lo rural.</em></h2>
     <div class="desde-flex">
       <div class="desde-text">
-        <p>En la <strong>Asociación Pupitre</strong> entendemos la educación como una tarea colectiva. Creemos en la importancia de generar espacios en los que quienes nos dedicamos a educar podamos compartir experiencias, cuestionar nuestras prácticas, aprender y cuidarnos mutuamente.</p>
-        <p>Apostamos por una formación rigurosa, vinculada a las necesidades reales de cada contexto educativo, y por la construcción de comunidades profesionales que se sostengan en el tiempo. En Castronuño, esa apuesta toma forma junto a quienes dan vida al pueblo.</p>
+        <p>En la <strong>Asociación Pupitre</strong> entendemos <strong>la educación como una tarea colectiva</strong>. Creemos en la importancia de generar espacios en los que quienes nos dedicamos a educar podamos compartir experiencias, cuestionar nuestras prácticas, aprender y <strong>cuidarnos mutuamente</strong>.</p>
+        <p>Apostamos por una <strong>formación rigurosa</strong>, vinculada a las necesidades reales de cada contexto educativo, y por la construcción de <strong>comunidades profesionales que se sostengan en el tiempo</strong>. En Castronuño, esa apuesta toma forma junto a quienes dan vida al pueblo.</p>
       </div>
       <div class="desde-quote">
         Nos mueve el compromiso con una educación más justa y equitativa. Queremos contribuir a que las oportunidades de aprendizaje de cada persona dependan cada vez menos de sus circunstancias sociales, económicas y territoriales.
@@ -485,32 +484,32 @@ footer .wrap { padding-block:2rem; gap:1rem; flex-wrap:wrap; font-size:.9rem }
     <div class="faq-list">
       <details>
         <summary>¿Necesito mucha experiencia para asistir?</summary>
-        <div>No. PROFEST está pensado tanto para docentes con trayectoria como para quienes están empezando. Si tienes inquietud por mejorar tu práctica y formar parte de una comunidad profesional, este encuentro es para ti.</div>
+        <div>No. PROFEST está pensado <strong>tanto para docentes con trayectoria como para quienes están empezando</strong>. Si tienes inquietud por mejorar tu práctica y formar parte de una comunidad profesional, este encuentro es para ti.</div>
       </details>
       <details>
         <summary>¿Puedo ir sola o solo?</summary>
-        <div>Sí. Y de hecho, muchas personas vienen sin conocer a nadie. La convivencia, los grupos reducidos y las actividades comunitarias están diseñadas precisamente para que eso no sea un problema, sino todo lo contrario.</div>
+        <div>Sí. Y de hecho, <strong>muchas personas vienen sin conocer a nadie</strong>. La convivencia, los grupos reducidos y las actividades comunitarias están diseñadas precisamente para que eso no sea un problema, sino todo lo contrario.</div>
       </details>
       <details>
         <summary>¿Qué pasa si no quiero acampar?</summary>
-        <div>La acampada forma parte de la experiencia comunitaria, pero no es obligatoria. Puedes alojarte en apartamentos, casas rurales o posadas en el pueblo o alrededores. Recomendamos reservar con antelación. Escríbenos si necesitas ayuda con esto.</div>
+        <div>La acampada forma parte de la experiencia comunitaria, pero <strong>no es obligatoria</strong>. Puedes alojarte en apartamentos, casas rurales o posadas en el pueblo o alrededores. Recomendamos reservar con antelación. Escríbenos si necesitas ayuda con esto.</div>
       </details>
       <details>
         <summary>¿Los talleres y actividades son obligatorios?</summary>
-        <div>No. Queremos equilibrio entre aprendizaje y descanso. Las mañanas intensivas sí forman parte del curso que hayas elegido. Las tardes y actividades comunitarias son opcionales: puedes ir a lo que quieras o simplemente descansar.</div>
+        <div>No. Queremos equilibrio entre aprendizaje y descanso. Las mañanas intensivas sí forman parte del curso que hayas elegido. <strong>Las tardes y actividades comunitarias son opcionales</strong>: puedes ir a lo que quieras o simplemente descansar.</div>
       </details>
       <details>
         <summary>¿Qué diferencia a PROFEST de otros congresos educativos?</summary>
-        <div><p>En PROFEST dedicamos las mañanas a una misma formación durante varios días, lo que nos permite profundizar en una temática y trabajar en grupos reducidos.</p>
+        <div><p>En PROFEST dedicamos las mañanas a <strong>una misma formación durante varios días</strong>, lo que nos permite profundizar en una temática y trabajar en grupos reducidos.</p>
             <p>El resto del día lo compartimos entre talleres, actividades de ocio, comidas y ratos libres. Damos mucha importancia a la convivencia y a las conversaciones que surgen fuera de los espacios de formación.</p></div>
       </details>
       <details>
         <summary>¿Las plazas son limitadas?</summary>
-        <div>Sí. Trabajamos con grupos reducidos para cuidar la calidad de la formación y la experiencia comunitaria. Cuando se completen las plazas de cada curso, se cerrará la inscripción.</div>
+        <div>Sí. Trabajamos con grupos reducidos para cuidar la calidad de la formación y la experiencia comunitaria. Cuando se completen las plazas de cada curso, <strong>se cerrará la inscripción.</strong></div>
       </details>
       <details>
         <summary>¿Puedo elegir cuota según mi situación económica?</summary>
-        <div>Sí. Confiamos en una elección consciente y corresponsable. Queremos que el encuentro sea accesible y, al mismo tiempo, sostenible para quienes lo hacen posible.</div>
+        <div>Sí. Confiamos en una <strong>elección consciente y corresponsable</strong>. Queremos que el encuentro sea accesible y, al mismo tiempo, sostenible para quienes lo hacen posible.</div>
       </details>
     </div>
   </div>
