@@ -610,6 +610,24 @@ footer strong { color: var(--rosa); font-family: 'Baloo 2', cursive; }
 #horarios .evento:first-child { padding-top: 0; }
 #cursos .section-inner > p { max-width: 65ch; margin-bottom: .75rem; }
 #cursos .section-inner > p:last-child { margin-bottom: 0; }
+
+.fotos-encuentro {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+.fotos-encuentro img, .foto-programa, .foto-acampada {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+.foto-programa, .foto-acampada { margin-top: 1.5rem; }
+.foto-acampada { max-height: 360px; object-fit: cover; object-position: center 54%; }
+@media (max-width: 600px) {
+  .fotos-encuentro { grid-template-columns: 1fr; gap: 1rem; }
+}
 </style>
 </head>
 <body>
@@ -676,6 +694,10 @@ footer strong { color: var(--rosa); font-family: 'Baloo 2', cursive; }
         <p>Unos días para empezar a pensar en el próximo curso sin dejar de <strong>disfrutar de los últimos días de verano</strong>.</p>
       </div>
     </div>
+    <div class="fotos-encuentro reveal">
+      <img src="profest-2027/bienvenida.webp" width="1100" height="618" loading="lazy" alt="Bienvenida de PROFEST 2026 en las gradas de Castronuño">
+      <img src="profest-2027/aula.webp" width="900" height="506" loading="lazy" alt="Docentes trabajando en grupos en la biblioteca durante PROFEST 2026">
+    </div>
   </div>
 </section>
 
@@ -730,7 +752,7 @@ footer strong { color: var(--rosa); font-family: 'Baloo 2', cursive; }
     <div class="section-tag reveal">Programa del encuentro</div>
     <h2 class="section-title reveal">Así es un día en PROFEST</h2>
     <div class="horarios-grid">
-      <p class="programa-nota reveal">Estamos preparando la programación de PROFEST 2027. Estos horarios son orientativos.</p>
+      <p class="programa-nota reveal">Estamos preparando la programación de PROFEST 2027. Estos horarios son orientativos.<img class="foto-programa" src="profest-2027/duero.webp" width="1200" height="676" loading="lazy" alt="Participantes de PROFEST 2026 en un mirador junto al Duero"></p>
       <dl class="dia-card reveal">
         <div class="evento">
           <dt class="evento-hora">08:00</dt>
@@ -798,6 +820,7 @@ footer strong { color: var(--rosa); font-family: 'Baloo 2', cursive; }
         <p>Los desayunos, comidas y cenas se realizarán en un comedor compartido, donde todos los participantes se reunirán para comer juntos. Las comidas son parte de la experiencia: un espacio para conversar, conocerse y seguir tejiendo comunidad alrededor de la mesa.</p>
       </div>
     </div>
+    <img class="foto-acampada reveal" src="profest-2027/campamento.webp" width="850" height="478" loading="lazy" alt="Tiendas de campaña bajo los árboles en Castronuño durante PROFEST 2026">
   </div>
 </section>
 
